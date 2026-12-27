@@ -1,81 +1,83 @@
 # QuizMaster
 
-O'zbek, rus va ingliz tilidagi viktorina (quiz) veb-sayti. Frontend — React, backend — **Supabase** (hisoblar, fanlar, savollar, natijalar).
+**English** | [O'zbekcha](README.uz.md)
 
-**Texnologiyalar:** React 19 (Vite), Tailwind CSS v4, daisyUI v5, react-router-dom v7, Supabase (`@supabase/supabase-js`), lucide-react (ikonkalar), Nunito shrifti.
+A quiz website in Uzbek, Russian and English. The frontend is React; the backend is **Supabase** (accounts, subjects, questions, results).
 
-## Birinchi marta sozlash (Supabase)
+**Tech stack:** React 19 (Vite), Tailwind CSS v4, daisyUI v5, react-router-dom v7, Supabase (`@supabase/supabase-js`), lucide-react (icons), Nunito font.
 
-1. **Jadvallarni yaratish.** Supabase Dashboard → **SQL Editor** → *New query* → `supabase/setup.sql` faylini to'liq nusxalab joylang → **Run**.
-   Fayl jadvallar, xavfsizlik qoidalari (RLS), funksiyalar va boshlang'ich 5 ta fan + 60 ta savolni (izohlari bilan) yaratadi. Qayta ishga tushirish xavfsiz.
-   - **Baza avvalroq yaratilgan bo'lsa** (`setup.sql` oldin ishga tushirilgan), xuddi shu tarzda faqat `supabase/002_features.sql` ni ishga tushiring.
-     U savol izohlarini, "Savolda xato bormi?" shikoyatlari jadvalini va reytingning jonli yangilanishini qo'shadi. Qayta ishga tushirish xavfsiz.
-   - So'ng `supabase/003_sinflar_va_oyinlar.sql` ni ishga tushiring (yangi bazada ham: `setup.sql` → `002` → `003` tartibida).
-     U 5–11-sinf testlarini (10 ta yangi fan, 664 ta savol, izohlari bilan) va o'yinlar reytingi jadvalini (`game_scores`) qo'shadi.
-     Qayta ishga tushirish xavfsiz: bor savollar va fanlar takrorlanmaydi.
-   - Oxirida `supabase/004_rus_tili.sql` ni ishga tushiring (`setup.sql` → `002` → `003` → `004`).
-     U fanlar va savollarga ruscha ustunlarni qo'shadi va 15 ta fan hamda 724 ta savolning (izohlari bilan) ruscha tarjimasini yozadi.
-     Admin tahrirlagan yoki ruschasi allaqachon bor savolga tegilmaydi; qayta ishga tushirish xavfsiz.
-     Bu fayl ishga tushirilmaguncha sayt rus tilida ham ochiladi, faqat savollar va fan nomlari o'zbekcha qoladi.
-   - So'ng `supabase/005_olimpiada.sql` ni ishga tushiring (`004` dan keyin). U savollarga `olympiad` belgisini va
-     8 ta fandan 80 ta qiyin olimpiada savolini (o'zbekcha va ruscha, izohlari bilan) qo'shadi. Qayta ishga tushirish xavfsiz.
-     Bu fayl ishga tushirilmaguncha «Olimpiada» sahifasi "savollar hali qo'shilmagan" deb ko'rsatadi, sayt esa odatdagidek ishlaydi.
-   - Oxirida `supabase/006_ingliz_tili.sql` ni ishga tushiring (`005` dan keyin). U fanlar va savollarga inglizcha ustunlarni qo'shadi va
-     15 ta fan hamda 804 ta savolning (sinf va olimpiada savollari bilan, izohlari bilan) inglizcha tarjimasini yozadi.
-     Admin tahrirlagan yoki inglizchasi allaqachon bor savolga tegilmaydi; qayta ishga tushirish xavfsiz.
-     Bu fayl ishga tushirilmaguncha sayt ingliz tilida ham ochiladi, faqat savollar va fan nomlari o'zbekcha qoladi.
-2. **Ulanish ma'lumotlari.** `.env.example` ni `.env` nomi bilan nusxalang va to'ldiring:
+## First-time setup (Supabase)
+
+1. **Create the tables.** Supabase Dashboard → **SQL Editor** → *New query* → paste the whole `supabase/setup.sql` file → **Run**.
+   It creates the tables, security rules (RLS), functions and the starter content: 5 subjects and 60 questions with explanations. It is safe to run again.
+   - **If the database already exists** (`setup.sql` was run earlier), run only `supabase/002_features.sql` the same way.
+     It adds question explanations, the table for "Found a mistake?" reports and live leaderboard updates. Safe to run again.
+   - Then run `supabase/003_sinflar_va_oyinlar.sql` (on a new database too, in the order `setup.sql` → `002` → `003`).
+     It adds the grade 5–11 quizzes (10 new subjects, 664 questions with explanations) and the games leaderboard table (`game_scores`).
+     Safe to run again: existing questions and subjects are not duplicated.
+   - Next, run `supabase/004_rus_tili.sql` (`setup.sql` → `002` → `003` → `004`).
+     It adds Russian columns to subjects and questions and writes the Russian translation of 15 subjects and 724 questions, explanations included.
+     Questions an admin has edited, or that already have Russian text, are left alone; safe to run again.
+     Until this file is run, the site still opens in Russian, but questions and subject names stay in Uzbek.
+   - Then run `supabase/005_olimpiada.sql` (after `004`). It adds the `olympiad` flag to questions and
+     80 hard olympiad questions in 8 subjects (in Uzbek and Russian, with explanations). Safe to run again.
+     Until this file is run, the Olympiad page says that no questions have been added yet; the rest of the site works as usual.
+   - Finally, run `supabase/006_ingliz_tili.sql` (after `005`). It adds English columns to subjects and questions and writes
+     the English translation of 15 subjects and 804 questions (grade and olympiad questions, explanations included).
+     Questions an admin has edited, or that already have English text, are left alone; safe to run again.
+     Until this file is run, the site still opens in English, but questions and subject names stay in Uzbek.
+2. **Connection settings.** Copy `.env.example` to `.env` and fill it in:
    ```
-   VITE_SUPABASE_URL=https://<loyiha-id>.supabase.co
+   VITE_SUPABASE_URL=https://<project-id>.supabase.co
    VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
    ```
-   Qiymatlar: Dashboard → **Project Settings → API**. Manzil `.supabase.co` bilan tugaydi.
-   Faqat **publishable** kalitni yozing; `secret` / `service_role` kalitni frontendga hech qachon qo'ymang.
-3. **Auth manzillari va email.** **Authentication → URL Configuration** bo'limida:
-   - *Site URL* — sayt manzili (masalan, `http://localhost:5173` yoki haqiqiy domen).
-   - *Redirect URLs* — `http://localhost:5173/**` va haqiqiy domen (`https://sizning-domen/**`).
-     Busiz "Parolni unutdingizmi?" xatidagi havola `/reset-password` sahifasiga qaytmaydi, tasdiqlash havolasi esa noto'g'ri manzilga olib boradi.
-   - Supabase standart holatda ro'yxatdan o'tganda emailni tasdiqlashni so'raydi. Sinov paytida o'chirib qo'yish qulay:
-     **Authentication → Sign In / Providers → Email → Confirm email** (o'chirish).
-   - Supabase'ning bepul pochta xizmati soatiga juda oz xat yuboradi. Haqiqiy saytda Authentication bo'limidagi SMTP sozlamalariga o'z pochta xizmatingizni ulang.
-4. **Admin hisobi.** `supabase/create-admin.sql` faylidagi `v_login`, `v_password`, `v_name` qiymatlarini yozing va SQL Editor'da ishga tushiring.
-   Admin panelga shu **login va parol** bilan kiriladi. Parolni faylda saqlab qo'ymang — faqat SQL Editor'da yozing.
-   Saytdagi mavjud hisobni admin qilish ham mumkin:
+   You'll find the values under Dashboard → **Project Settings → API**. The URL ends with `.supabase.co`.
+   Use only the **publishable** key; never put the `secret` / `service_role` key in the frontend.
+3. **Auth URLs and email.** Under **Authentication → URL Configuration**:
+   - *Site URL*: the site address (for example `http://localhost:5173` or your real domain).
+   - *Redirect URLs*: `http://localhost:5173/**` and your real domain (`https://your-domain/**`).
+     Without these, the link in the "Forgot your password?" email won't return to the `/reset-password` page, and the confirmation link leads to the wrong address.
+   - By default Supabase asks new users to confirm their email. While testing, it is convenient to turn this off:
+     **Authentication → Sign In / Providers → Email → Confirm email** (turn off).
+   - Supabase's free email service sends very few emails per hour. For a real site, connect your own email provider in the SMTP settings under Authentication.
+4. **Admin account.** Fill in `v_login`, `v_password` and `v_name` in `supabase/create-admin.sql` and run it in the SQL Editor.
+   You sign in to the admin panel with this **login and password**. Don't save the password in the file; type it only in the SQL Editor.
+   You can also make an existing site account an admin:
    ```sql
-   update public.profiles set role = 'admin' where username = 'sizning_loginingiz';
+   update public.profiles set role = 'admin' where username = 'your_login';
    ```
 
-## Ishga tushirish
+## Running the project
 
 ```bash
-npm install      # paketlarni o'rnatish
-npm run dev      # ishlab chiqish serveri (terminaldagi "Local:" manzilini oching)
-npm run build    # production build (dist/ papkasi)
-npm run preview  # build'ni ko'rish
-npm run check:i18n   # har bir o'zbekcha matnning ruscha va inglizcha tarjimasi borligini tekshirish
-npm test         # avtomatik testlar (ball, test tuzish, CSV import, o'yinlar, tarjima, kirish)
-npm run check    # lint + tarjima + testlar — GitHub'ga yuklashdan oldin
-npm run build:sql:ru # content/ru/ dagi tarjimalarni tekshirib, 004_rus_tili.sql ni qayta yasash
-npm run build:sql:en # content/en/ dagi tarjimalarni tekshirib, 006_ingliz_tili.sql ni qayta yasash
-npm run build:sql:olimpiada # content/olimpiada.mjs dagi savollarni tekshirib, 005_olimpiada.sql ni qayta yasash
+npm install      # install packages
+npm run dev      # development server (open the "Local:" address shown in the terminal)
+npm run build    # production build (dist/ folder)
+npm run preview  # preview the build
+npm run check:i18n   # check that every Uzbek string has a Russian and an English translation
+npm test         # automated tests (scoring, quiz building, CSV import, games, translations, sign-in)
+npm run check    # lint + translations + tests; run before pushing to GitHub
+npm run build:sql:ru # check the translations in content/ru/ and regenerate 004_rus_tili.sql
+npm run build:sql:en # check the translations in content/en/ and regenerate 006_ingliz_tili.sql
+npm run build:sql:olimpiada # check the questions in content/olimpiada.mjs and regenerate 005_olimpiada.sql
 ```
 
-`.env` o'zgartirilgandan keyin `npm run dev` ni qayta ishga tushiring.
+Restart `npm run dev` after changing `.env`.
 
-Ilovani o'rnatish (PWA) va internetsiz ochilish faqat production build'da ishlaydi (`npm run build` + `npm run preview` yoki hosting):
-ishlab chiqish serverida service worker ro'yxatdan o'tmaydi. Hostingda sayt **HTTPS** orqali ochilishi va barcha manzillar
-`index.html` ga yo'naltirilishi kerak (SPA rewrite), aks holda `/profile` kabi sahifani yangilaganda 404 chiqadi.
-Bu sozlama tayyor: Vercel uchun `vercel.json`, Netlify uchun `public/_redirects` va `public/_headers`.
+Installing the app (PWA) and opening it offline work only in a production build (`npm run build` + `npm run preview`, or on hosting):
+the development server doesn't register the service worker. On hosting, the site must be served over **HTTPS** and every path
+must be rewritten to `index.html` (SPA rewrite); otherwise refreshing a page such as `/profile` returns 404.
+This is already configured: `vercel.json` for Vercel, `public/_redirects` and `public/_headers` for Netlify.
 
-## GitHub va Vercel'ga joylash
+## Deploying to GitHub and Vercel
 
-**1. GitHub.** Kompyuterda bosh papka (`C:\Users\<ism>`) ham git repozitoriy bo'lib qolgan bo'lishi mumkin — shuning uchun
-`git init` ni albatta **loyiha papkasining o'zida** bajaring (aks holda butun bosh papka, jumladan maxfiy fayllar, repozitoriyga qo'shilishi mumkin):
+**1. GitHub.** Your home folder (`C:\Users\<name>`) may itself be a git repository, so
+run `git init` **inside the project folder** (otherwise the whole home folder, private files included, could end up in the repository):
 
 ```bash
-cd <loyiha papkasi>
+cd <project folder>
 git init
-git status        # ro'yxatda .env, node_modules, dist va supabase/.temp bo'lmasligi kerak
+git status        # .env, node_modules, dist and supabase/.temp must not be listed
 git add .
 git commit -m "QuizMaster: trilingual quiz website (Uzbek, Russian, English)"
 git branch -M main
@@ -83,184 +85,185 @@ git remote add origin https://github.com/<login>/quizmaster.git
 git push -u origin main
 ```
 
-`.env` GitHub'ga chiqmaydi (`.gitignore` da). Unda faqat publishable kalit bor, lekin baribir uni repozitoriyda saqlamang.
+`.env` is not uploaded to GitHub (it is in `.gitignore`). It holds only the publishable key, but still don't keep it in the repository.
 
-**2. Vercel.** [vercel.com](https://vercel.com) → **Add New → Project** → GitHub repozitoriyni tanlang. Framework avtomatik **Vite** bo'lib aniqlanadi
-(build: `npm run build`, papka: `dist` — `vercel.json` da ham yozilgan). **Environment Variables** bo'limiga ikkita qiymat qo'shing:
+**2. Vercel.** [vercel.com](https://vercel.com) → **Add New → Project** → choose the GitHub repository. The framework is detected as **Vite**
+(build: `npm run build`, output folder: `dist`; both are also set in `vercel.json`). Add two values under **Environment Variables**:
 
-| Nomi | Qiymati |
+| Name | Value |
 |---|---|
-| `VITE_SUPABASE_URL` | `https://<loyiha-id>.supabase.co` |
+| `VITE_SUPABASE_URL` | `https://<project-id>.supabase.co` |
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | `sb_publishable_...` |
 
-So'ng **Deploy**. Qiymatlar build paytida saytga yoziladi: keyin o'zgartirsangiz, **Redeploy** qiling.
-Har `git push` dan keyin Vercel saytni o'zi qayta yig'adi.
+Then click **Deploy**. The values are built into the site, so if you change them later, click **Redeploy**.
+Vercel rebuilds the site after every `git push`.
 
-**3. Supabase'da yangi manzil.** **Authentication → URL Configuration**: *Site URL* ga Vercel manzilini
-(`https://<loyiha>.vercel.app`) yozing, *Redirect URLs* ga `https://<loyiha>.vercel.app/**` qo'shing — busiz parolni tiklash xatidagi havola ishlamaydi.
+**3. The new address in Supabase.** In **Authentication → URL Configuration**, set *Site URL* to your Vercel address
+(`https://<project>.vercel.app`) and add `https://<project>.vercel.app/**` to *Redirect URLs*. Without this, the password reset link won't work.
 
-**Eslatmalar:**
-- Saytning yangi versiyasi chiqqanda eski sahifani ochiq qoldirgan foydalanuvchida sahifa bir marta o'zi yangilanadi
-  (eski fayllar topilmasa); bo'lmasa "Sahifani yuklab bo'lmadi" xabari va "Qayta urinish" tugmasi chiqadi.
-- Bepul Supabase loyihasi bir hafta ishlatilmasa "uxlab qoladi" (pause) — Dashboard'dan qayta yoqiladi.
-- Ko'p foydalanuvchi bo'lsa, Supabase'ning bepul pochtasi yetmaydi: Authentication → SMTP ga o'z pochta xizmatingizni ulang.
+**Notes:**
+- When a new version of the site is released, a user who still has the old page open gets one automatic reload
+  (if the old files are gone); otherwise they see "Couldn't load the page" with a "Try again" button.
+- A free Supabase project is paused after a week without use; you can resume it from the Dashboard.
+- With many users, Supabase's free email service is not enough: connect your own email provider under Authentication → SMTP.
 
-## Tuzilma
+## Project structure
 
 ```
 supabase/
-├── setup.sql          yangi baza: jadvallar, ruxsatlar, RLS qoidalari, funksiyalar, boshlang'ich fanlar, savollar va izohlar
-├── 002_features.sql   mavjud bazani yangilash: savol izohlari, shikoyatlar jadvali, reytingning jonli yangilanishi
-├── 003_sinflar_va_oyinlar.sql   5–11-sinf fanlari va savollari, o'yinlar reytingi (game_scores) — avtomatik yasaladi
-├── 004_rus_tili.sql   fanlar va savollarning ruscha ustunlari va tarjimalari — avtomatik yasaladi
-├── 005_olimpiada.sql  savollarga olympiad belgisi va olimpiada savollari — avtomatik yasaladi
-├── 006_ingliz_tili.sql   fanlar va savollarning (olimpiada savollari bilan) inglizcha ustunlari va tarjimalari — avtomatik yasaladi
-├── content/           sinf savollarining manbasi: categories.mjs (yangi fanlar), sinf-05.mjs … sinf-11.mjs;
-│                      ru/ — ruscha tarjimalar: categories.mjs, base.mjs (boshlang'ich 60 savol), sinf-05.mjs … sinf-11.mjs;
-│                      olimpiada.mjs — olimpiada savollari (o'zbekcha va ruscha birga);
-│                      en/ — inglizcha tarjimalar: categories.mjs, base.mjs, sinf-05.mjs … sinf-11.mjs, olimpiada.mjs
-└── create-admin.sql   admin hisobini yaratish (login + parol)
+├── setup.sql          new database: tables, permissions, RLS rules, functions, starter subjects, questions and explanations
+├── 002_features.sql   upgrade an existing database: question explanations, reports table, live leaderboard updates
+├── 003_sinflar_va_oyinlar.sql   grade 5–11 subjects and questions, games leaderboard (game_scores); generated
+├── 004_rus_tili.sql   Russian columns and translations for subjects and questions; generated
+├── 005_olimpiada.sql  olympiad flag on questions and the olympiad questions; generated
+├── 006_ingliz_tili.sql   English columns and translations for subjects and questions (olympiad questions included); generated
+├── content/           source of the grade questions: categories.mjs (new subjects), sinf-05.mjs … sinf-11.mjs;
+│                      ru/: Russian translations: categories.mjs, base.mjs (the 60 starter questions), sinf-05.mjs … sinf-11.mjs;
+│                      olimpiada.mjs: olympiad questions (Uzbek and Russian together);
+│                      en/: English translations: categories.mjs, base.mjs, sinf-05.mjs … sinf-11.mjs, olimpiada.mjs
+└── create-admin.sql   create the admin account (login + password)
 scripts/
-├── build-grade-sql.mjs   content/ dagi savollarni tekshirib, 003_sinflar_va_oyinlar.sql ni yasaydi (npm run build:sql)
-├── build-ru-sql.mjs      content/ru/ dagi tarjimalarni tekshirib, 004_rus_tili.sql ni yasaydi (npm run build:sql:ru)
-├── build-olympiad-sql.mjs   content/olimpiada.mjs ni tekshirib, 005_olimpiada.sql ni yasaydi (npm run build:sql:olimpiada)
-├── build-en-sql.mjs      content/en/ dagi tarjimalarni tekshirib, 006_ingliz_tili.sql ni yasaydi (npm run build:sql:en)
-└── check-i18n.mjs        t("…") matnlari ruscha va inglizcha lug'atlarda borligini va {o'zgaruvchi}lar mosligini tekshiradi (npm run check:i18n)
+├── build-grade-sql.mjs   checks the questions in content/ and generates 003_sinflar_va_oyinlar.sql (npm run build:sql)
+├── build-ru-sql.mjs      checks the translations in content/ru/ and generates 004_rus_tili.sql (npm run build:sql:ru)
+├── build-olympiad-sql.mjs   checks content/olimpiada.mjs and generates 005_olimpiada.sql (npm run build:sql:olimpiada)
+├── build-en-sql.mjs      checks the translations in content/en/ and generates 006_ingliz_tili.sql (npm run build:sql:en)
+└── check-i18n.mjs        checks that every t("…") string is in the Russian and English dictionaries with matching {placeholders} (npm run check:i18n)
 public/
-├── manifest.webmanifest, sw.js   ilovani o'rnatish (PWA) va internetsiz ochilish
-├── _redirects, _headers          Netlify uchun manzillar va sarlavhalar
-└── icons/                        ilova ikonkalari
-tests/              avtomatik testlar (npm test): node:test, qo'shimcha paketsiz; setup.mjs + resolve-hook.mjs —
-                    kengaytmasiz importlarni (Vite'dagidek) Node'da ham ishlatish
-vercel.json         Vercel: barcha manzillar index.html ga, keshlash va xavfsizlik sarlavhalari
+├── manifest.webmanifest, sw.js   app install (PWA) and offline access
+├── _redirects, _headers          routes and headers for Netlify
+└── icons/                        app icons
+tests/              automated tests (npm test): node:test, no extra packages; setup.mjs + resolve-hook.mjs
+                    let Node resolve extensionless imports the way Vite does
+vercel.json         Vercel: every path to index.html, caching and security headers
 src/
 ├── components/   Navbar, Footer, QuestionCard, Timer, CategoryCard, ConfirmModal, StatusScreen, Logo, CategoryIcon,
-│                 Avatar, AuthField, AchievementBadge, Confetti, ProgressChart (natijalar grafigi), ReportModal (xato haqida xabar),
-│                 ErrorBoundary (kutilmagan xatoda oq ekran o'rniga xabar)
+│                 Avatar, AuthField, AchievementBadge, Confetti, ProgressChart (results chart), ReportModal (report a mistake),
+│                 ErrorBoundary (shows a message instead of a blank screen on an unexpected error)
 ├── pages/        Home, Categories, Quiz, Result, Leaderboard, Login, Register, ForgotPassword, ResetPassword,
-│                 Profile, PublicProfile (/u/login), Challenge (bellashuv havolasi), Help, Privacy,
-│                 Games (o'yinlar va ularning reytingi), GamePlay (/games/:o'yin), Olympiad (/olympiad)
-├── games/        o'yinlar (alohida fayl bo'lib yuklanadi): SpeedMath, TrueFalse, MemoryMatch;
-│                 gameData.js — misollar, da'volar va kartalar; useGameClock.js — o'yin soati; GameParts.jsx
-├── admin/        alohida admin panel (alohida fayl bo'lib yuklanadi): AdminApp, AdminContext, AdminLayout,
-│                 questionRules.js — savol tekshiruvi va import; components/QuestionImport;
-│                 pages/ — AdminLogin, Dashboard, Categories, Questions, Reports, Users, Results, GameScores, Settings
-├── i18n/         til tizimi: index.js — t(), useI18n(), localized(), tilni almashtirish va saqlash; plural.js — ko'plik shakllari;
-│                 ru/, en/ — saytning ruscha va inglizcha lug'ati (kalit — o'zbekcha matn); admin/i18n/ru.js, en.js — admin panel lug'ati
-├── lib/          supabase.js — Supabase mijozlari (sayt va admin uchun alohida sessiya)
-├── services/     db.js — so'rovlar, ma'lumotlarni o'girish, xato xabarlari; games.js — o'yinlar ro'yxati va natijalari
-├── data/         questions.js — qiyinlik darajalari, ikonka/rang ro'yxatlari, boshlang'ich savollar va izohlar, shikoyat sabablari
-├── context/      QuizContext.jsx — saytning global holati
-├── utils/        quizUtils.js — test tuzish, ball, daraja; auth.js — forma tekshiruvi; achievements.js — statistika,
-│                 seriya, yutuqlar; challenge.js — bellashuv havolasi; csv.js — CSV o'qish va yozish;
-│                 pwa.js — o'rnatish va service worker; sound.js — ovozlar; chunkReload.js — sayt yangilanganda bir marta qayta yuklash
-├── App.jsx       maket, marshrutlar va sahifa sarlavhalari
-└── main.jsx      kirish nuqtasi
+│                 Profile, PublicProfile (/u/login), Challenge (challenge link), Help, Privacy,
+│                 Games (games and their leaderboards), GamePlay (/games/:game), Olympiad (/olympiad)
+├── games/        games (loaded as a separate chunk): SpeedMath, TrueFalse, MemoryMatch;
+│                 gameData.js: math problems, statements and cards; useGameClock.js: game clock; GameParts.jsx
+├── admin/        separate admin panel (loaded as a separate chunk): AdminApp, AdminContext, AdminLayout,
+│                 questionRules.js: question validation and import; components/QuestionImport;
+│                 pages/: AdminLogin, Dashboard, Categories, Questions, Reports, Users, Results, GameScores, Settings
+├── i18n/         language system: index.js: t(), useI18n(), localized(), switching and saving the language; plural.js: plural forms;
+│                 ru/, en/: the site's Russian and English dictionaries (the key is the Uzbek text); admin/i18n/ru.js, en.js: admin panel dictionaries
+├── lib/          supabase.js: Supabase clients (separate sessions for the site and the admin panel)
+├── services/     db.js: queries, data mapping, error messages; games.js: list of games and their results
+├── data/         questions.js: difficulty levels, icon and color lists, starter questions and explanations, report reasons
+├── context/      QuizContext.jsx: the site's global state
+├── utils/        quizUtils.js: quiz building, scoring, levels; auth.js: form validation; achievements.js: statistics,
+│                 streaks, achievements; challenge.js: challenge links; csv.js: CSV reading and writing;
+│                 pwa.js: install and service worker; sound.js: sounds; chunkReload.js: one reload after a site update
+├── App.jsx       layout, routes and page titles
+└── main.jsx      entry point
 ```
 
-## Imkoniyatlar
+## Features
 
-- **Uch til — o'zbek, rus va ingliz:** yuqoridagi **UZ | RU | EN** tugmasi (sayt menyusida, kirish sahifalarida va admin panelda) butun saytni
-  bir zumda o'giradi: menyular, tugmalar, xabarlar, o'yinlar, natijalar, sanalar, Yordam va Maxfiylik sahifalari, shuningdek savollar,
-  variantlar, izohlar va fan nomlari (bazadagi tarjimasidan). Tarjimasi yo'q savol o'zbekcha ko'rinadi. Tanlangan til eslab qolinadi
-- **Kirish majburiy:** saytni ochgan foydalanuvchi avval Kirish / Ro'yxatdan o'tish sahifasini ko'radi
-  (Yordam va Maxfiylik siyosati sahifalari hammaga ochiq)
-- **Hisob (Supabase Auth):** ism, login (reytingdagi taxallus), email va parol; parolni email orqali tiklash;
-  profil — ismni va parolni o'zgartirish, hisobni o'chirish
-- **Testlar:** fanlar va savollar Supabase'dan olinadi; 3 ta qiyinlik darajasi; 5 / 10 / 15 / 20 ta savol;
-  barcha fanlardan **aralash test**; kunlik test; boshlanishdan oldin 3-2-1 sanog'i; har savolga 20 soniya
-- **Sinf testlari (5–11-sinf):** matematika, algebra, geometriya, ona tili, adabiyot, ingliz va rus tili, tarix,
-  fizika, kimyo, biologiya, geografiya, informatika (IT) va huquq — har sinfga mos fanlar, har fandan 8 ta savol (izohlari bilan).
-  Fanlar sahifasida sinf tanlanadi (tanlov eslab qolinadi), reytingni sinf bo'yicha saralash mumkin
-- **Olimpiada (/olympiad):** olimpiadaga tayyorgarlik uchun alohida bo'lim — fanni tanlab, 10 ta qiyin savol yechiladi,
-  har biriga **60 soniya**. Olimpiada savollari oddiy, kunlik va sinf testlariga aralashmaydi. Natija reytingda
-  «Olimpiada: fan» nomi bilan saqlanadi va «Olimpiada» filtri bilan alohida ko'rinadi; har fan bo'yicha rekord sahifada ko'rsatiladi.
-  Bosh sahifada olimpiada bo'limiga havola bor (savollar qo'shilgandan keyin)
-- **O'yinlar (/games):** *Tezkor hisob* — 60 soniyada misollar, daraja oshib boradi, oxirida 60 soniyadagi to'g'ri javoblar soni; *Rost yoki yolg'on* — ko'rsatilgan javob
-  to'g'rimi (savollar bankidan; 10, 15 yoki 20 ta savol, har biriga 6 soniya; sinf tanlash mumkin); *Juftini top* — xotira o'yini (davlat — poytaxt, element — belgisi va h.k.).
-  Natijalar Supabase'da saqlanadi, har o'yinning o'z reytingi (top 10) va shaxsiy rekordi bor
-- **Izohlar:** natija sahifasida har savolning to'g'ri javobi va qisqa tushuntirishi, faqat xatolarni ko'rsatish filtri
-- **Xato haqida xabar:** "Xato bormi?" tugmasi bilan savoldagi xatoni adminga yuborish
-- **Do'stni chaqirish:** natijadan bellashuv havolasi yasaladi; do'st aynan shu savollarni shu tartibda yechadi,
-  test davomida raqib balli ko'rinadi, oxirida kim yutgani chiqadi
-- **Yordamchilar:** har testda bir martadan 50/50 va +10 soniya
-- **Klaviatura:** javobni 1–4 yoki A–D tugmalari bilan tanlash
-- **Xatolar ustida ishlash:** xato javob berilgan savollar serverda saqlanadi, ulardan mashq qilish mumkin
-- **Rivojlanish:** XP va daraja, kunlik seriya, 10 ta yutuq (nishon), natijalar dinamikasi grafigi
-  (sichqoncha va klaviatura bilan ko'riladi, jadval ko'rinishi bor), testlar tarixi, fanlar bo'yicha statistika
-- **Reyting:** natijalar jonli yangilanadi; podium, davr (bugun / hafta / barcha vaqt) va fan bo'yicha filtr;
-  ismni bosib ishtirokchining ommaviy profilini (`/u/login`) ko'rish
-- **Ilova (PWA):** telefon yoki kompyuterga o'rnatish (Profil → Sozlamalar), internet yo'qligida ham sahifa ochiladi
-- **Boshqa:** natijani ulashish, ovoz effektlari, yorug' va qorong'i rejim, har sahifaning o'z sarlavhasi
-- **Xatoga chidamli:** kutilmagan xatoda oq ekran o'rniga "Nimadir xato ketdi" xabari ("Qayta urinish" va "Bosh sahifa" tugmalari);
-  sayt yangilangani sababli eski fayl topilmasa, sahifa bir marta o'zi yangilanadi (cheksiz qayta yuklanmaydi)
+- **Three languages: Uzbek, Russian and English.** The **UZ | RU | EN** switch at the top (in the site menu, on the sign-in pages and in the admin panel) translates
+  the whole site instantly: menus, buttons, messages, games, results, dates, the Help and Privacy pages, and also questions,
+  options, explanations and subject names (from their translations in the database). A question without a translation is shown in Uzbek. The chosen language is remembered.
+- **Sign-in required:** a visitor first sees the Sign in / Sign up page
+  (the Help and Privacy pages are open to everyone).
+- **Accounts (Supabase Auth):** name, login (the nickname on the leaderboard), email and password; password reset by email;
+  profile: change your name and password, delete your account.
+- **Quizzes:** subjects and questions come from Supabase; 3 difficulty levels; 5 / 10 / 15 / 20 questions;
+  a **mixed quiz** from all subjects; a daily quiz; a 3-2-1 countdown before the start; 20 seconds per question.
+- **Grade quizzes (grades 5–11):** mathematics, algebra, geometry, Uzbek language, literature, English and Russian, history,
+  physics, chemistry, biology, geography, computer science (IT) and law, with subjects matched to each grade and 8 questions per subject (with explanations).
+  You pick your grade on the Subjects page (the choice is remembered), and the leaderboard can be filtered by grade.
+- **Olympiad (/olympiad):** a separate section for olympiad practice: pick a subject and answer 10 hard questions,
+  with **60 seconds** for each. Olympiad questions are never mixed into regular, daily or grade quizzes. The result is saved on the leaderboard
+  as "Olympiad: subject" and shown separately under the "Olympiad" filter; the page shows your best score in each subject.
+  The home page links to the Olympiad section once its questions have been added.
+- **Games (/games):** *Quick math*: math problems for 60 seconds, the level goes up as you play, and at the end you see how many correct answers you gave in 60 seconds; *True or false*: is the shown answer
+  correct? (from the question bank; 10, 15 or 20 questions, 6 seconds each; you can pick a grade); *Find the pair*: a memory game (country and capital, element and symbol, and so on).
+  Results are saved in Supabase, and each game has its own leaderboard (top 10) and personal best.
+- **Explanations:** the result page shows the correct answer and a short explanation for every question, with a filter that shows only mistakes.
+- **Report a mistake:** the "Found a mistake?" button sends a mistake in a question to the admin.
+- **Challenge a friend:** a challenge link is made from your result; your friend answers exactly the same questions in the same order,
+  sees your score during the quiz, and at the end sees who won.
+- **Lifelines:** one 50/50 and one +10 seconds in each quiz.
+- **Keyboard:** pick an answer with keys 1–4 or A–D.
+- **Review mistakes:** questions you answered wrong are saved on the server, and you can practice them.
+- **Progress:** XP and levels, a daily streak, 10 achievements (badges), a chart of your results over time
+  (works with mouse and keyboard, with a table view), quiz history, statistics by subject.
+- **Leaderboard:** results update live; a podium, filters by period (today / week / all time) and by subject;
+  click a name to see that player's public profile (`/u/login`).
+- **App (PWA):** install it on a phone or computer (Profile → Settings); the page opens even without internet.
+- **Other:** share your result, sound effects, light and dark mode, a separate title for every page.
+- **Error resilience:** on an unexpected error you see "Something went wrong" (with "Try again" and "Home" buttons) instead of a blank screen;
+  if an old file is missing after a site update, the page reloads itself once (never in an endless loop).
 
 ## Admin panel
 
-- Manzil: **/admin**. Asosiy saytdan alohida maket, alohida kirish sahifasi va alohida sessiya (brauzer yopilganda tugaydi).
-- **Chiqish:** admin paneldagi "Chiqish" tugmasi saytning oddiy **Kirish** sahifasiga (`/login`) qaytaradi va sayt sessiyasini ham yopadi;
-  saytdan chiqilganda ham admin panel sessiyasi tugaydi (birida chiqib, ikkinchisida kirgan holda qolib ketilmaydi).
-- Kirish: **login + parol** (`create-admin.sql` bilan yaratilgan) yoki admin qilingan sayt hisobining emaili. Faqat `role = 'admin'` bo'lgan hisob kira oladi.
-- `/admin` ni yozish shart emas: saytning oddiy **Kirish** sahifasida ham "Email yoki login" maydoniga admin logini va parol yozilsa,
-  admin panel to'g'ridan-to'g'ri ochiladi (sayt va panel sessiyalari ikkalasi ochiladi). Saytda admin hisobi menyusida **Admin panel** havolasi bor.
-  Login bilan faqat admin hisoblari kiradi; oddiy foydalanuvchilar email bilan kiradi (login orqali emailni topish boshqalarning emailini oshkor qilardi).
-- Login ichkarida texnik emailga aylanadi: `Admin01` → `admin01@quizmaster.invalid` (`.invalid` domeniga xat yuborilmaydi).
-- Bo'limlar: Umumiy ko'rinish, **Fanlar** (qo'shish / tahrirlash / o'chirish, ikonka va rang),
-  **Savollar** (izoh va sinf bilan; fan, sinf va matn bo'yicha qidirish; fayldan ko'plab qo'shish, hammasini CSV qilib yuklab olish),
-  **Shikoyatlar** (foydalanuvchilar yuborgan xatolar: savolni tahrirlash, hal qilindi deb belgilash, o'chirish),
-  Foydalanuvchilar (email bilan, hisobni o'chirish), Natijalar (filtr, CSV eksport, bittasini yoki hammasini o'chirish),
-  **O'yin natijalari** (har o'yin bo'yicha natijalar soni, o'yinchilar va eng yuqori ball; o'yin va ism bo'yicha filtr, CSV;
-  shubhali natijani bittalab yoki tanlangan o'yinning hammasini o'chirish — o'yin reytingidan ham o'chadi), Sozlamalar (parol).
-- **Admin panel ham uch tilda.** Fan va savol formalarida ruscha va inglizcha maydonlar bor (fan nomi va tavsifi; savol, 4 variant va izoh).
-  Tarjima ixtiyoriy, lekin to'ldirilsa savol va 4 variantning hammasi yozilishi kerak; variantlar o'zbekchasi bilan bir xil tartibda.
-  Savollar ro'yxatida ruschasi yoki inglizchasi yo'q savollarni ajratib ko'rsatish mumkin.
-- **Olimpiada savollari:** savol formasida "Olimpiada savoli" belgisi bor — belgilangan savol faqat Olimpiada bo'limida chiqadi.
-  Savollar ro'yxatidagi sinf filtrida "Olimpiada savollari" tanlansa, faqat ular ko'rinadi (ro'yxatda «Olimpiada» belgisi bilan).
-  Har fanga kamida 10 ta olimpiada savoli qo'shish tavsiya etiladi (bitta olimpiada testi 10 ta savoldan iborat).
-- **Savollarni fayldan qo'shish:** Savollar → "Import va eksport (CSV, JSON)". Ustunlar: `fan, daraja, savol, A, B, C, D, javob, izoh, sinf`
-  va ixtiyoriy tarjima ustunlari `savol_ru, A_ru, B_ru, C_ru, D_ru, izoh_ru` hamda `savol_en, A_en, B_en, C_en, D_en, izoh_en`, olimpiada savoli uchun `olimpiada` ustuniga «ha»
-  (ajratuvchi `,`, `;` yoki Tab — Excel'da saqlangan CSV ham o'qiladi). Fan — id yoki nomi (o'zbekcha, ruscha yoki inglizcha), daraja — oson / o'rta / qiyin,
-  javob — A–D yoki 1–4, sinf — 5–11 (yoki bo'sh: umumiy savol). Qo'shishdan oldin nechta savol tayyor, takroriy yoki xato ekani ko'rsatiladi; bazada bor savol
-  takror qo'shilmaydi. "Namuna fayl" tugmasi tayyor shablonni yuklab beradi. CSV eksportda ruscha, inglizcha va olimpiada ustunlari ham bo'ladi.
-- **Ruscha tarjimalarni ko'plab o'zgartirish:** `supabase/content/ru/` fayllarini tahrirlang, `npm run build:sql:ru` bilan
-  `004_rus_tili.sql` ni qayta yasang va SQL Editor'da ishga tushiring. SQL faqat ruschasi hali yo'q va o'zbekchasi o'zgarmagan savollarni to'ldiradi.
-- **Inglizcha tarjimalarni ko'plab o'zgartirish:** xuddi shunday — `supabase/content/en/` va `npm run build:sql:en` → `006_ingliz_tili.sql`.
-- **Sinf savollarini ko'plab o'zgartirish:** `supabase/content/sinf-XX.mjs` fayllarini tahrirlang, `npm run build:sql` bilan
-  `003_sinflar_va_oyinlar.sql` ni qayta yasang (skript har savolni tekshiradi) va SQL Editor'da ishga tushiring.
-  SQL faqat yangi savollarni qo'shadi; bor savolni o'zgartirish uchun admin paneldan foydalaning.
-- **Olimpiada savollarini ko'plab qo'shish:** `supabase/content/olimpiada.mjs` ni tahrirlang, `npm run build:sql:olimpiada` bilan
-  `005_olimpiada.sql` ni qayta yasang va SQL Editor'da ishga tushiring (yangi savollargina qo'shiladi).
+- Address: **/admin**. It has its own layout, its own sign-in page and its own session, separate from the main site (the session ends when the browser is closed).
+- **Sign out:** the "Sign out" button in the admin panel returns you to the site's regular **Sign in** page (`/login`) and closes the site session too;
+  signing out of the site also ends the admin panel session (you can't stay signed in to one after signing out of the other).
+- Sign in with the **login + password** created by `create-admin.sql`, or with the email of a site account that was made an admin. Only accounts with `role = 'admin'` can sign in.
+- You don't have to type `/admin`: on the site's regular **Sign in** page, entering the admin login and password in the "Email or login" field
+  opens the admin panel directly (both the site and the panel sessions are opened). Admin accounts also see an **Admin panel** link in the site menu.
+  Only admin accounts can sign in with a login; regular users sign in with their email (looking up an email by login would expose other people's emails).
+- Internally, the login is turned into a technical email: `Admin01` → `admin01@quizmaster.invalid` (no email is ever sent to the `.invalid` domain).
+- Sections: Overview, **Subjects** (add / edit / delete, icon and color),
+  **Questions** (with explanation and grade; search by subject, grade and text; bulk import from a file; download everything as CSV),
+  **Reports** (mistakes reported by users: edit the question, mark as resolved, delete),
+  Users (with email; delete an account), Results (filters, CSV export, delete one or all),
+  **Game results** (number of results, players and the top score for each game; filter by game and name, CSV;
+  delete a suspicious result one by one, or all results of the selected game, which also removes them from the game leaderboard), Settings (password).
+- **The admin panel is in three languages too.** The subject and question forms have Russian and English fields (subject name and description; question, 4 options and explanation).
+  Translations are optional, but if you fill one in, you must write the question and all 4 options, in the same order as the Uzbek options.
+  The question list can show only the questions that have no Russian or no English translation.
+- **Olympiad questions:** the question form has an "Olympiad question" checkbox; a checked question appears only in the Olympiad section.
+  Choosing "Olympiad questions" in the grade filter of the question list shows only those (marked "Olympiad" in the list).
+  We recommend at least 10 olympiad questions per subject (one olympiad quiz has 10 questions).
+- **Importing questions from a file:** Questions → "Import and export (CSV, JSON)". Columns: `fan, daraja, savol, A, B, C, D, javob, izoh, sinf`
+  (English header names also work: `category, difficulty, question, A, B, C, D, answer, explanation, grade`),
+  plus the optional translation columns `savol_ru, A_ru, B_ru, C_ru, D_ru, izoh_ru` and `savol_en, A_en, B_en, C_en, D_en, izoh_en`; for an olympiad question, put "ha" (or "yes") in the `olimpiada` column
+  (the separator can be `,`, `;` or Tab, so a CSV saved from Excel works too). Subject: its id or name (Uzbek, Russian or English); difficulty: oson / o'rta / qiyin (or easy / medium / hard);
+  answer: A–D or 1–4; grade: 5–11 (or empty for a general question). Before importing, you see how many questions are ready, duplicated or invalid; a question that is already in the database
+  is not added again. The "Sample file" button downloads a ready-made template. The CSV export includes the Russian, English and olympiad columns too.
+- **Bulk-editing Russian translations:** edit the files in `supabase/content/ru/`, regenerate `004_rus_tili.sql` with `npm run build:sql:ru`
+  and run it in the SQL Editor. The SQL fills in only questions that have no Russian text yet and whose Uzbek text hasn't changed.
+- **Bulk-editing English translations:** the same way, with `supabase/content/en/` and `npm run build:sql:en` → `006_ingliz_tili.sql`.
+- **Bulk-editing grade questions:** edit the `supabase/content/sinf-XX.mjs` files, regenerate `003_sinflar_va_oyinlar.sql`
+  with `npm run build:sql` (the script checks every question) and run it in the SQL Editor.
+  The SQL only adds new questions; to change an existing question, use the admin panel.
+- **Adding olympiad questions in bulk:** edit `supabase/content/olimpiada.mjs`, regenerate `005_olimpiada.sql` with `npm run build:sql:olimpiada`
+  and run it in the SQL Editor (only new questions are added).
 
-## Supabase jadvallari
+## Supabase tables
 
-| Jadval | Ma'nosi | Kim o'zgartira oladi |
+| Table | Contents | Who can change it |
 |---|---|---|
-| `profiles` | ism, login, rol (`user` / `admin`) | foydalanuvchi — faqat o'z ismini |
-| `categories` | fanlar: nomi, tavsifi, ikonka, rang; ruscha va inglizcha nomi va tavsifi (`name_ru`, `description_ru`, `name_en`, `description_en`) | faqat admin |
-| `questions` | savollar: fan, qiyinlik, matn, 4 variant, to'g'ri javob, izoh, sinf (5–11 yoki bo'sh), olimpiada belgisi (`olympiad`); ruscha va inglizcha matn, variantlar va izoh (`question_ru`, `options_ru`, `explanation_ru`, `question_en`, `options_en`, `explanation_en`) | faqat admin |
-| `results` | test natijalari (reyting), sinf testi bo'lsa — sinfi; olimpiada natijasining fani `olympiad:<fan>` ko'rinishida | foydalanuvchi — faqat o'z natijasini qo'shadi; admin o'chiradi |
-| `game_scores` | o'yin natijalari: o'yin, ball, sana | foydalanuvchi — faqat o'zinikini qo'shadi (bitta o'yinga 5 soniyada bir marta); admin o'chiradi |
-| `mistakes` | xato javob berilgan savollar | har kim faqat o'zinikini |
-| `question_reports` | "Savolda xato bormi?" shikoyatlari | foydalanuvchi qo'shadi va o'zinikini ko'radi; admin ko'radi, hal qiladi, o'chiradi |
+| `profiles` | name, login, role (`user` / `admin`) | a user: only their own name |
+| `categories` | subjects: name, description, icon, color; Russian and English name and description (`name_ru`, `description_ru`, `name_en`, `description_en`) | admins only |
+| `questions` | questions: subject, difficulty, text, 4 options, correct answer, explanation, grade (5–11 or empty), olympiad flag (`olympiad`); Russian and English text, options and explanation (`question_ru`, `options_ru`, `explanation_ru`, `question_en`, `options_en`, `explanation_en`) | admins only |
+| `results` | quiz results (leaderboard), with the grade for grade quizzes; an olympiad result's subject is stored as `olympiad:<subject>` | a user adds only their own results; admins delete |
+| `game_scores` | game results: game, score, date | a user adds only their own (once every 5 seconds per game); admins delete |
+| `mistakes` | questions answered wrong | each user only their own |
+| `question_reports` | "Found a mistake?" reports | a user adds them and sees their own; admins see, resolve and delete them |
 
-Ruxsatlarni server tekshiradi (RLS). Brauzerda faqat kirish sessiyasi, til (`qm_lang`), mavzu (`qm_theme`), ovoz (`qm_sound`),
-savollar soni (`qm_quiz_length`), tanlangan sinf (`qm_grade`), «Rost yoki yolg'on»dagi savollar soni (`qm_tf_length`), faol test va oxirgi natija saqlanadi.
+Permissions are checked on the server (RLS). The browser stores only the sign-in session, the language (`qm_lang`), theme (`qm_theme`), sound (`qm_sound`),
+number of questions (`qm_quiz_length`), selected grade (`qm_grade`), number of questions in True or false (`qm_tf_length`), the active quiz and the last result.
 
-> Test va o'yin ballari brauzerda hisoblanadi, shuning uchun bilimdon foydalanuvchi natijani soxtalashtirishi mumkin. Jadvalda ball, foiz va
-> javoblar soniga cheklovlar bor, lekin to'liq himoya uchun javoblarni server (Edge Function) tekshirishi kerak bo'ladi.
+> Quiz and game scores are calculated in the browser, so a skilled user could fake a result. The tables limit the score, percentage and
+> number of answers, but full protection would need the server (an Edge Function) to check the answers.
 
-## Ball tizimi
+## Scoring
 
-- To'g'ri javob: **+10**
-- Tezlik bonusi: qolgan vaqtga qarab **+0…+5** (olimpiadada 60 soniyaga nisbatan hisoblanadi)
-- Streak: har 3 ta ketma-ket to'g'ri javob uchun **+15**
-- Vaqt tugasa yoki xato javob — **0**
+- Correct answer: **+10**
+- Speed bonus: **+0…+5** depending on the time left (in the olympiad it is calculated against 60 seconds)
+- Streak: **+15** for every 3 correct answers in a row
+- Time runs out or wrong answer: **0**
 
-**O'yinlar:**
+**Games:**
 
-- Tezkor hisob: to'g'ri javob — **10 × daraja** (1–6-daraja, har 5 ta to'g'ri javobda oshadi), har 5 ta ketma-ket to'g'ri javobga **+25**; xato seriyani uzadi, vaqt kamaymaydi —
-  o'yin roppa-rosa **60 soniya**; natijada 60 soniyada nechta to'g'ri javob berilgani ko'rsatiladi
-- Rost yoki yolg'on: 10 / 15 / 20 ta savol, vaqt — har savolga **6 soniya** (60 / 90 / 120 soniya); to'g'ri qaror — **+10**,
-  har 5 ta ketma-ket to'g'ri qarorga **+20**; xato — vaqtdan **−3 soniya**; hammasiga javob berilsa — qolgan har soniya uchun **+1**.
-  Reyting bitta: ko'proq savolli o'yinda ko'proq ball to'plash mumkin
-- Juftini top: **1000** dan har ortiqcha yurish uchun −30 va har soniya uchun −3 (kamida 50)
+- Quick math: a correct answer gives **10 × level** (levels 1–6, going up every 5 correct answers), plus **+25** for every 5 correct answers in a row; a wrong answer breaks the streak but takes no time,
+  so the game lasts exactly **60 seconds**; the result shows how many correct answers you gave in 60 seconds
+- True or false: 10 / 15 / 20 questions with **6 seconds** per question (60 / 90 / 120 seconds); a correct decision gives **+10**,
+  plus **+20** for every 5 correct decisions in a row; a mistake costs **−3 seconds**; if you answer every question, you get **+1** for each second left.
+  There is one leaderboard, so a game with more questions can earn more points
+- Find the pair: **1000** points, minus 30 for every extra move and 3 for every second (at least 50)
