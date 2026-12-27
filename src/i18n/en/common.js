@@ -12,7 +12,6 @@ export default {
   Bellashuv: "Challenge",
   Kirish: "Sign in",
   "Ro'yxatdan o'tish": "Sign up",
-  "Parolni tiklash": "Reset password",
   "Yangi parol": "New password",
   Yordam: "Help",
   "Maxfiylik siyosati": "Privacy policy",

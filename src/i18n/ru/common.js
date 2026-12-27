@@ -12,7 +12,6 @@ export default {
   Bellashuv: "Состязание",
   Kirish: "Вход",
   "Ro'yxatdan o'tish": "Регистрация",
-  "Parolni tiklash": "Восстановление пароля",
   "Yangi parol": "Новый пароль",
   Yordam: "Помощь",
   "Maxfiylik siyosati": "Политика конфиденциальности",

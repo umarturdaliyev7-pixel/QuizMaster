@@ -76,10 +76,6 @@ const CONTENT = {
         a: "Natija test tugashi bilan serverga yuboriladi. Internet uzilgan bo'lsa, natija sahifasida \"Qayta saqlash\" tugmasi chiqadi. \"Xatolar ustida ishlash\" natijalari reytingga atayin qo'shilmaydi.",
       },
       {
-        q: "Parolimni unutdim",
-        a: "Kirish sahifasida \"Parolni unutdingizmi?\" havolasini bosing va emailingizni kiriting. Xatdagi havola orqali yangi parol o'rnatasiz.",
-      },
-      {
         q: "Ilovani telefonga qanday o'rnataman?",
         a: "Android va kompyuterda: Profil → Sozlamalar → \"Ilovani o'rnatish\" tugmasi yoki brauzer menyusidagi \"Bosh ekranga qo'shish\". iPhone'da: Safari'da \"Ulashish\" tugmasini bosib, \"Bosh ekranga qo'shish\"ni tanlang.",
       },
@@ -170,10 +166,6 @@ const CONTENT = {
         a: "Результат отправляется на сервер сразу после теста. Если пропал интернет, на странице результата появится кнопка «Сохранить снова». Результаты «Работы над ошибками» в рейтинг не идут намеренно.",
       },
       {
-        q: "Я забыл пароль",
-        a: "На странице входа нажмите «Забыли пароль?» и введите email. По ссылке из письма вы установите новый пароль.",
-      },
-      {
         q: "Как установить приложение на телефон?",
         a: "На Android и компьютере: Профиль → Настройки → кнопка «Установить приложение» или пункт «Добавить на главный экран» в меню браузера. На iPhone: в Safari нажмите «Поделиться» и выберите «На экран «Домой»».",
       },
@@ -262,10 +254,6 @@ const CONTENT = {
       {
         q: "My result isn't on the leaderboard",
         a: "Your result is sent to the server as soon as the quiz ends. If the internet dropped, the results page shows a \"Save again\" button. \"Review mistakes\" results are kept off the leaderboard on purpose.",
-      },
-      {
-        q: "I forgot my password",
-        a: "On the sign-in page, tap \"Forgot your password?\" and enter your email. The link in the email lets you set a new password.",
       },
       {
         q: "How do I install the app on my phone?",

@@ -38,7 +38,7 @@ O'zbek, rus va ingliz tilidagi viktorina (quiz) veb-sayti. Frontend — React, b
 3. **Auth manzillari va email.** **Authentication → URL Configuration** bo'limida:
    - *Site URL* — sayt manzili (masalan, `http://localhost:5173` yoki haqiqiy domen).
    - *Redirect URLs* — `http://localhost:5173/**` va haqiqiy domen (`https://sizning-domen/**`).
-     Busiz "Parolni unutdingizmi?" xatidagi havola `/reset-password` sahifasiga qaytmaydi, tasdiqlash havolasi esa noto'g'ri manzilga olib boradi.
+     Busiz ro'yxatdan o'tish xatidagi tasdiqlash havolasi noto'g'ri manzilga olib boradi.
    - Supabase standart holatda ro'yxatdan o'tganda emailni tasdiqlashni so'raydi. Sinov paytida o'chirib qo'yish qulay:
      **Authentication → Sign In / Providers → Email → Confirm email** (o'chirish).
    - Supabase'ning bepul pochta xizmati soatiga juda oz xat yuboradi. Haqiqiy saytda Authentication bo'limidagi SMTP sozlamalariga o'z pochta xizmatingizni ulang.
@@ -101,7 +101,7 @@ So'ng **Deploy**. Qiymatlar build paytida saytga yoziladi: keyin o'zgartirsangiz
 Har `git push` dan keyin Vercel saytni o'zi qayta yig'adi.
 
 **3. Supabase'da yangi manzil.** **Authentication → URL Configuration**: *Site URL* ga Vercel manzilini
-(`https://<loyiha>.vercel.app`) yozing, *Redirect URLs* ga `https://<loyiha>.vercel.app/**` qo'shing — busiz parolni tiklash xatidagi havola ishlamaydi.
+(`https://<loyiha>.vercel.app`) yozing, *Redirect URLs* ga `https://<loyiha>.vercel.app/**` qo'shing — busiz email tasdiqlash havolasi ishlamaydi.
 
 **Eslatmalar:**
 - Saytning yangi versiyasi chiqqanda eski sahifani ochiq qoldirgan foydalanuvchida sahifa bir marta o'zi yangilanadi
@@ -142,7 +142,7 @@ src/
 ├── components/   Navbar, Footer, QuestionCard, Timer, CategoryCard, ConfirmModal, StatusScreen, Logo, CategoryIcon,
 │                 Avatar, AuthField, AchievementBadge, Confetti, ProgressChart (natijalar grafigi), ReportModal (xato haqida xabar),
 │                 ErrorBoundary (kutilmagan xatoda oq ekran o'rniga xabar)
-├── pages/        Home, Categories, Quiz, Result, Leaderboard, Login, Register, ForgotPassword, ResetPassword,
+├── pages/        Home, Categories, Quiz, Result, Leaderboard, Login, Register,
 │                 Profile, PublicProfile (/u/login), Challenge (bellashuv havolasi), Help, Privacy,
 │                 Games (o'yinlar va ularning reytingi), GamePlay (/games/:o'yin), Olympiad (/olympiad)
 ├── games/        o'yinlar (alohida fayl bo'lib yuklanadi): SpeedMath, TrueFalse, MemoryMatch;
@@ -170,7 +170,7 @@ src/
   variantlar, izohlar va fan nomlari (bazadagi tarjimasidan). Tarjimasi yo'q savol o'zbekcha ko'rinadi. Tanlangan til eslab qolinadi
 - **Kirish majburiy:** saytni ochgan foydalanuvchi avval Kirish / Ro'yxatdan o'tish sahifasini ko'radi
   (Yordam va Maxfiylik siyosati sahifalari hammaga ochiq)
-- **Hisob (Supabase Auth):** ism, login (reytingdagi taxallus), email va parol; parolni email orqali tiklash;
+- **Hisob (Supabase Auth):** ism, login (reytingdagi taxallus), email va parol;
   profil — ismni va parolni o'zgartirish, hisobni o'chirish
 - **Testlar:** fanlar va savollar Supabase'dan olinadi; 3 ta qiyinlik darajasi; 5 / 10 / 15 / 20 ta savol;
   barcha fanlardan **aralash test**; kunlik test; boshlanishdan oldin 3-2-1 sanog'i; har savolga 20 soniya

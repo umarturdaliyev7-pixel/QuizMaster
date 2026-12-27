@@ -11,7 +11,6 @@ export default {
     "Войдите в аккаунт или создайте новый, чтобы пользоваться QuizMaster.",
   Email: "Email",
   Parol: "Пароль",
-  "Parolni unutdingizmi?": "Забыли пароль?",
   "Kirish va testni boshlash": "Войти и начать тест",
   "Hisobingiz yo'qmi?": "Нет аккаунта?",
   "Ro'yxatdan o'ting": "Зарегистрируйтесь",
@@ -45,27 +44,7 @@ export default {
   "Ro'yxatdan o'tib, maxfiylik siyosati bilan tanishganingizni tasdiqlaysiz.":
     "Регистрируясь, вы подтверждаете, что ознакомились с политикой конфиденциальности.",
 
-  // Parolni tiklash
-  "Agar {email} bilan hisob ochilgan bo'lsa, unga parolni tiklash havolasi yuborildi. Xat bir necha daqiqada keladi; ko'rinmasa, «Spam» papkasini ham tekshiring.":
-    "Если аккаунт с адресом {email} существует, на него отправлена ссылка для восстановления пароля. Письмо придёт в течение нескольких минут; если его нет, проверьте папку «Спам».",
-  "Kirish sahifasiga qaytish": "Вернуться ко входу",
-  "Hisobingiz emailini kiriting. Unga yangi parol o'rnatish havolasini yuboramiz.":
-    "Введите email аккаунта — мы отправим на него ссылку для установки нового пароля.",
-  "Havola yuborish": "Отправить ссылку",
-  "Parolingiz esingizga tushdimi?": "Вспомнили пароль?",
-  "Yangi havola so'rash": "Запросить новую ссылку",
-  "Kirish sahifasi": "Страница входа",
-  "Parol yangilandi": "Пароль обновлён",
-  "Endi yangi parolingiz bilan kirasiz. Hisobingiz shu qurilmada ochiq.":
-    "Теперь входите с новым паролем. На этом устройстве вы уже вошли в аккаунт.",
-  "Saytga o'tish": "Перейти на сайт",
-  "Havola eskirgan": "Ссылка устарела",
-  "Parolni tiklash havolasi bir marta va qisqa vaqt ishlaydi. Yangi havola so'rang va eng oxirgi xatdagi havolani bosing.":
-    "Ссылка для восстановления пароля действует один раз и недолго. Запросите новую и откройте ссылку из самого последнего письма.",
-  "Havola kerak": "Нужна ссылка",
-  "Bu sahifa emailingizga kelgan parolni tiklash havolasi orqali ochiladi. Havolani hali olmagan bo'lsangiz, uni so'rang.":
-    "Эта страница открывается по ссылке для восстановления пароля из письма. Если вы ещё не получили ссылку, запросите её.",
-  "Kamida {n} ta belgidan iborat yangi parol o'ylab toping.": (v) => `Придумайте новый пароль не короче ${v.n} символов.`,
+  // Parolni almashtirish (profil va admin sozlamalari)
   "Parolni saqlash": "Сохранить пароль",
 
   // Tekshiruv (utils/auth.js va QuizContext)
@@ -82,7 +61,6 @@ export default {
   "Bu login band. Boshqasini tanlang": "Этот логин занят. Выберите другой",
   "Bu email bilan hisob allaqachon bor": "Аккаунт с этим email уже существует",
   "Joriy parol noto'g'ri": "Неверный текущий пароль",
-  "Havola eskirgan. Parolni tiklashni qaytadan so'rang.": "Ссылка устарела. Запросите восстановление пароля ещё раз.",
   "Profilingiz topilmadi. supabase/setup.sql ishga tushirilganini tekshiring.":
     "Профиль не найден. Проверьте, что supabase/setup.sql выполнен.",
   "Bu savol haqida xabaringiz allaqachon adminga yuborilgan": "Вы уже сообщили администратору об этом вопросе",

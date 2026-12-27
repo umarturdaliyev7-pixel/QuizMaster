@@ -38,7 +38,7 @@ A quiz website in Uzbek, Russian and English. The frontend is React; the backend
 3. **Auth URLs and email.** Under **Authentication → URL Configuration**:
    - *Site URL*: the site address (for example `http://localhost:5173` or your real domain).
    - *Redirect URLs*: `http://localhost:5173/**` and your real domain (`https://your-domain/**`).
-     Without these, the link in the "Forgot your password?" email won't return to the `/reset-password` page, and the confirmation link leads to the wrong address.
+     Without these, the confirmation link in the sign-up email leads to the wrong address.
    - By default Supabase asks new users to confirm their email. While testing, it is convenient to turn this off:
      **Authentication → Sign In / Providers → Email → Confirm email** (turn off).
    - Supabase's free email service sends very few emails per hour. For a real site, connect your own email provider in the SMTP settings under Authentication.
@@ -101,7 +101,7 @@ Then click **Deploy**. The values are built into the site, so if you change them
 Vercel rebuilds the site after every `git push`.
 
 **3. The new address in Supabase.** In **Authentication → URL Configuration**, set *Site URL* to your Vercel address
-(`https://<project>.vercel.app`) and add `https://<project>.vercel.app/**` to *Redirect URLs*. Without this, the password reset link won't work.
+(`https://<project>.vercel.app`) and add `https://<project>.vercel.app/**` to *Redirect URLs*. Without this, the email confirmation link won't work.
 
 **Notes:**
 - When a new version of the site is released, a user who still has the old page open gets one automatic reload
@@ -142,7 +142,7 @@ src/
 ├── components/   Navbar, Footer, QuestionCard, Timer, CategoryCard, ConfirmModal, StatusScreen, Logo, CategoryIcon,
 │                 Avatar, AuthField, AchievementBadge, Confetti, ProgressChart (results chart), ReportModal (report a mistake),
 │                 ErrorBoundary (shows a message instead of a blank screen on an unexpected error)
-├── pages/        Home, Categories, Quiz, Result, Leaderboard, Login, Register, ForgotPassword, ResetPassword,
+├── pages/        Home, Categories, Quiz, Result, Leaderboard, Login, Register,
 │                 Profile, PublicProfile (/u/login), Challenge (challenge link), Help, Privacy,
 │                 Games (games and their leaderboards), GamePlay (/games/:game), Olympiad (/olympiad)
 ├── games/        games (loaded as a separate chunk): SpeedMath, TrueFalse, MemoryMatch;
@@ -170,7 +170,7 @@ src/
   options, explanations and subject names (from their translations in the database). A question without a translation is shown in Uzbek. The chosen language is remembered.
 - **Sign-in required:** a visitor first sees the Sign in / Sign up page
   (the Help and Privacy pages are open to everyone).
-- **Accounts (Supabase Auth):** name, login (the nickname on the leaderboard), email and password; password reset by email;
+- **Accounts (Supabase Auth):** name, login (the nickname on the leaderboard), email and password;
   profile: change your name and password, delete your account.
 - **Quizzes:** subjects and questions come from Supabase; 3 difficulty levels; 5 / 10 / 15 / 20 questions;
   a **mixed quiz** from all subjects; a daily quiz; a 3-2-1 countdown before the start; 20 seconds per question.

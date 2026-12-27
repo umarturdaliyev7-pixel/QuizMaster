@@ -89,11 +89,6 @@ export default function Login() {
             setError("");
           }}
         />
-        <p className="mt-2 px-1 text-right text-sm">
-          <Link to="/forgot-password" className="font-extrabold text-primary">
-            {t("Parolni unutdingizmi?")}
-          </Link>
-        </p>
 
         {error && (
           <p role="alert" className="mt-4 rounded-2xl bg-error/15 px-5 py-2.5 text-sm font-bold text-error">

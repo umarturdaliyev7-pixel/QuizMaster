@@ -17,19 +17,6 @@ const SUPABASE_KEY = (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? "").trim(
 /** .env to'g'ri to'ldirilganmi */
 export const isSupabaseConfigured = Boolean(SUPABASE_URL && SUPABASE_KEY);
 
-/*
- * Emaildagi havola (parolni tiklash, email tasdiqlash) bilan kelinganda Supabase URL'ga
- * #access_token=...&type=recovery yoki #error=... qo'shadi va o'qigach URL'dan o'chiradi.
- * Shuning uchun URL mijoz yaratilishidan OLDIN, bir marta o'qib qo'yiladi.
- */
-const initialHash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
-
-/** Sayt parolni tiklash havolasi orqali ochildimi */
-export const openedFromRecoveryLink = initialHash.get("type") === "recovery";
-
-/** Havola eskirgan yoki noto'g'ri bo'lsa — Supabase bergan xato kodi (masalan, "otp_expired") */
-export const authLinkError = initialHash.get("error_code") ?? initialHash.get("error") ?? "";
-
 /** Sayt (foydalanuvchilar) uchun mijoz. Sessiya localStorage'da saqlanadi. */
 export const supabase = isSupabaseConfigured
   ? createClient(SUPABASE_URL, SUPABASE_KEY, {

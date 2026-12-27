@@ -81,17 +81,6 @@ export function validatePasswordChange({ current, next, confirm }) {
   return errors;
 }
 
-/**
- * Yangi parolni tekshirish (parolni tiklash sahifasi).
- * @returns {object} maydon bo'yicha xatolar ({} — xato yo'q)
- */
-export function validateNewPassword({ password, confirm }) {
-  const errors = {};
-  if (password.length < MIN_PASSWORD) errors.password = t("Parol kamida {n} ta belgidan iborat bo'lsin", { n: MIN_PASSWORD });
-  if (confirm !== password) errors.confirm = t("Parollar bir xil emas");
-  return errors;
-}
-
 /** Parol kuchi: 0 (zaif) – 3 (kuchli) */
 export function passwordStrength(password) {
   let score = 0;

@@ -15,7 +15,6 @@ export default {
     "Sign in or create an account to use QuizMaster.",
   Email: "Email",
   Parol: "Password",
-  "Parolni unutdingizmi?": "Forgot your password?",
   "Kirish va testni boshlash": "Sign in and start the quiz",
   "Hisobingiz yo'qmi?": "Don't have an account?",
   "Ro'yxatdan o'ting": "Sign up",
@@ -48,27 +47,7 @@ export default {
   "Ro'yxatdan o'tib, maxfiylik siyosati bilan tanishganingizni tasdiqlaysiz.":
     "By signing up, you confirm that you have read the privacy policy.",
 
-  // Parolni tiklash
-  "Agar {email} bilan hisob ochilgan bo'lsa, unga parolni tiklash havolasi yuborildi. Xat bir necha daqiqada keladi; ko'rinmasa, «Spam» papkasini ham tekshiring.":
-    "If an account exists for {email}, we sent it a password reset link. It should arrive within a few minutes; if you don't see it, check your Spam folder too.",
-  "Kirish sahifasiga qaytish": "Back to sign in",
-  "Hisobingiz emailini kiriting. Unga yangi parol o'rnatish havolasini yuboramiz.":
-    "Enter your account email. We'll send you a link to set a new password.",
-  "Havola yuborish": "Send link",
-  "Parolingiz esingizga tushdimi?": "Remembered your password?",
-  "Yangi havola so'rash": "Request a new link",
-  "Kirish sahifasi": "Sign-in page",
-  "Parol yangilandi": "Password updated",
-  "Endi yangi parolingiz bilan kirasiz. Hisobingiz shu qurilmada ochiq.":
-    "From now on, sign in with your new password. You're still signed in on this device.",
-  "Saytga o'tish": "Go to the site",
-  "Havola eskirgan": "The link has expired",
-  "Parolni tiklash havolasi bir marta va qisqa vaqt ishlaydi. Yangi havola so'rang va eng oxirgi xatdagi havolani bosing.":
-    "A password reset link works only once and for a short time. Request a new link and open the one in the latest email.",
-  "Havola kerak": "A link is required",
-  "Bu sahifa emailingizga kelgan parolni tiklash havolasi orqali ochiladi. Havolani hali olmagan bo'lsangiz, uni so'rang.":
-    "This page opens from the password reset link sent to your email. If you haven't received the link yet, request one.",
-  "Kamida {n} ta belgidan iborat yangi parol o'ylab toping.": (v) => `Choose a new password of at least ${chars(v)}.`,
+  // Parolni almashtirish (profil va admin sozlamalari)
   "Parolni saqlash": "Save password",
 
   // Forma tekshiruvi
@@ -87,7 +66,6 @@ export default {
   "Bu login band. Boshqasini tanlang": "This login is taken. Choose another one",
   "Bu email bilan hisob allaqachon bor": "An account with this email already exists",
   "Joriy parol noto'g'ri": "The current password is incorrect",
-  "Havola eskirgan. Parolni tiklashni qaytadan so'rang.": "The link has expired. Request a password reset again.",
   "Profilingiz topilmadi. supabase/setup.sql ishga tushirilganini tekshiring.":
     "Your profile wasn't found. Check that supabase/setup.sql has been run.",
   "Bu savol haqida xabaringiz allaqachon adminga yuborilgan": "You have already reported this question to the admin",

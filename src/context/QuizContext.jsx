@@ -13,7 +13,7 @@
  */
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { localized, t, useI18n } from "../i18n";
-import { authLinkError, getAdminClient, isSupabaseConfigured, openedFromRecoveryLink, supabase } from "../lib/supabase";
+import { getAdminClient, isSupabaseConfigured, supabase } from "../lib/supabase";
 import {
   authErrorMessage,
   fetchCatalog,
@@ -26,9 +26,7 @@ import {
 import {
   loginToEmail,
   normalizeUsername,
-  validateEmail,
   validateName,
-  validateNewPassword,
   validatePasswordChange,
   validateRegister,
 } from "../utils/auth";
@@ -127,8 +125,6 @@ export function QuizProvider({ children }) {
   // Supabase sessiyasi
   const [session, setSession] = useState(null);
   const [authReady, setAuthReady] = useState(!isSupabaseConfigured);
-  // Parolni tiklash havolasi orqali kelindi: yangi parol o'rnatilguncha true
-  const [recoveryMode, setRecoveryMode] = useState(openedFromRecoveryLink);
 
   // Serverdan yuklangan ma'lumotlar
   const [data, setData] = useState(EMPTY_DATA);
@@ -152,10 +148,9 @@ export function QuizProvider({ children }) {
       setAuthReady(true);
     });
     // Eslatma: bu callback ichida boshqa Supabase so'rovlarini kutish (await) mumkin emas
-    const { data: listener } = supabase.auth.onAuthStateChange((event, nextSession) => {
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       setSession(nextSession);
       setAuthReady(true);
-      if (event === "PASSWORD_RECOVERY") setRecoveryMode(true);
     });
     return () => {
       active = false;
@@ -326,39 +321,6 @@ export function QuizProvider({ children }) {
     }
     const { error } = await supabase.auth.updateUser({ password: next });
     if (error) return { ok: false, errors: { next: authErrorMessage(error) } };
-    return { ok: true };
-  };
-
-  /**
-   * Parolni tiklash: emailga havola yuboriladi. Havola /reset-password sahifasiga olib keladi.
-   * Supabase bunday email bor-yo'qligini oshkor qilmaydi, shuning uchun javob har doim bir xil.
-   * @returns {Promise<{ok: boolean, error?: string}>}
-   */
-  const requestPasswordReset = async (email) => {
-    const emailError = validateEmail(email);
-    if (emailError) return { ok: false, error: emailError };
-    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-      redirectTo: `${window.location.origin}/reset-password`,
-    });
-    if (error) return { ok: false, error: authErrorMessage(error) };
-    return { ok: true };
-  };
-
-  /**
-   * Tiklash havolasidan keyin yangi parol o'rnatish (joriy parol so'ralmaydi).
-   * @returns {Promise<{ok: boolean, errors?: object}>}
-   */
-  const setNewPassword = async ({ password, confirm }) => {
-    const errors = validateNewPassword({ password, confirm });
-    if (Object.keys(errors).length > 0) return { ok: false, errors };
-    const { error } = await supabase.auth.updateUser({ password });
-    if (error) {
-      if (error.name === "AuthSessionMissingError") {
-        return { ok: false, errors: { form: t("Havola eskirgan. Parolni tiklashni qaytadan so'rang.") } };
-      }
-      return { ok: false, errors: { password: authErrorMessage(error) } };
-    }
-    setRecoveryMode(false);
     return { ok: true };
   };
 
@@ -642,8 +604,6 @@ export function QuizProvider({ children }) {
     // holat
     authReady,
     isAuthenticated: Boolean(session),
-    recoveryMode,
-    linkError: authLinkError,
     dataStatus,
     dataError: dataStatus === "error" ? data.error : "",
     reload,
@@ -669,8 +629,6 @@ export function QuizProvider({ children }) {
     logout,
     updateName,
     changePassword,
-    requestPasswordReset,
-    setNewPassword,
     deleteAccount,
     toggleTheme,
     toggleSound,

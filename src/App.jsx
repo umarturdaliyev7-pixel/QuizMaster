@@ -3,7 +3,7 @@
  *
  * To'rt qism:
  *  - Sayt (/...)        — Navbar + Footer bilan, faqat hisobga kirganlar uchun (o'yinlar — /games)
- *  - Kirish sahifalari  — /login, /register, /forgot-password, /reset-password (hamma uchun ochiq)
+ *  - Kirish sahifalari  — /login, /register (hamma uchun ochiq)
  *  - Ma'lumot sahifalari — /help, /privacy (hamma uchun ochiq)
  *  - Admin (/admin/...) — o'z maketi va o'z login/paroli bilan
  */
@@ -19,7 +19,6 @@ import { t, tk, useI18n } from "./i18n";
 import { isSupabaseConfigured } from "./lib/supabase";
 import Categories from "./pages/Categories";
 import Challenge from "./pages/Challenge";
-import ForgotPassword from "./pages/ForgotPassword";
 import Help from "./pages/Help";
 import Home from "./pages/Home";
 import Leaderboard from "./pages/Leaderboard";
@@ -30,7 +29,6 @@ import Profile from "./pages/Profile";
 import PublicProfile from "./pages/PublicProfile";
 import Quiz from "./pages/Quiz";
 import Register from "./pages/Register";
-import ResetPassword from "./pages/ResetPassword";
 import Result from "./pages/Result";
 
 /** Admin panel alohida yuklanadi (faqat /admin ochilganda) */
@@ -53,8 +51,6 @@ const TITLES = [
   ["/challenge", tk("Bellashuv")],
   ["/login", tk("Kirish")],
   ["/register", tk("Ro'yxatdan o'tish")],
-  ["/forgot-password", tk("Parolni tiklash")],
-  ["/reset-password", tk("Yangi parol")],
   ["/help", tk("Yordam")],
   ["/privacy", tk("Maxfiylik siyosati")],
 ];
@@ -116,7 +112,7 @@ function RequireAuth() {
   return <SiteLayout />;
 }
 
-/** Kirish, Ro'yxatdan o'tish va parolni tiklash sahifalari uchun alohida ekran (Navbar'siz) */
+/** Kirish va Ro'yxatdan o'tish sahifalari uchun alohida ekran (Navbar'siz) */
 function AuthLayout() {
   const { authReady } = useQuiz();
   if (!isSupabaseConfigured) return <SetupScreen />;
@@ -186,12 +182,10 @@ export default function App() {
           }
         />
 
-        {/* ───────── Kirish / Ro'yxatdan o'tish / parolni tiklash (hamma uchun ochiq) ───────── */}
+        {/* ───────── Kirish / Ro'yxatdan o'tish (hamma uchun ochiq) ───────── */}
         <Route element={<AuthLayout />}>
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          <Route path="/forgot-password" element={<ForgotPassword />} />
-          <Route path="/reset-password" element={<ResetPassword />} />
         </Route>
 
         {/* ───────── Ma'lumot sahifalari (hamma uchun ochiq) ───────── */}
