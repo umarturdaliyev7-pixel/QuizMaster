@@ -26,6 +26,8 @@ A quiz website in Uzbek, Russian and English. The frontend is React; the backend
      the English translation of 15 subjects and 804 questions (grade and olympiad questions, explanations included).
      Questions an admin has edited, or that already have English text, are left alone; safe to run again.
      Until this file is run, the site still opens in English, but questions and subject names stay in Uzbek.
+   - If you ran `006_ingliz_tili.sql` before 27 December 2026, also run `supabase/007_inglizcha_kasrlar.sql`.
+     It replaces the decimal comma with a point in the English options of 7 questions (6,25 → 6.25). On a new database it changes nothing; safe to run again.
 2. **Connection settings.** Copy `.env.example` to `.env` and fill it in:
    ```
    VITE_SUPABASE_URL=https://<project-id>.supabase.co
@@ -117,6 +119,7 @@ supabase/
 ├── 004_rus_tili.sql   Russian columns and translations for subjects and questions; generated
 ├── 005_olimpiada.sql  olympiad flag on questions and the olympiad questions; generated
 ├── 006_ingliz_tili.sql   English columns and translations for subjects and questions (olympiad questions included); generated
+├── 007_inglizcha_kasrlar.sql   fix for databases that ran 006 early: decimal point instead of comma in 7 English options
 ├── content/           source of the grade questions: categories.mjs (new subjects), sinf-05.mjs … sinf-11.mjs;
 │                      ru/: Russian translations: categories.mjs, base.mjs (the 60 starter questions), sinf-05.mjs … sinf-11.mjs;
 │                      olimpiada.mjs: olympiad questions (Uzbek and Russian together);

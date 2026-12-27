@@ -32,6 +32,9 @@ const UZBEK_WORDS = /\b(nechaga|qaysi|qanday|nechta|bo'l\w*|teng|savol|javob|ta|
 // Kirill harfi faqat rus tili fanida (misol so'zlar) bo'lishi mumkin
 const CYRILLIC_ALLOWED = new Set(["rus-tili"]);
 const EXAMPLE_CATEGORIES = new Set(["ona-tili", "adabiyot", "english", "rus-tili"]);
+// O'nli kasr vergul bilan (6,25). Inglizchada nuqta yoziladi (6.25); 300,000 kabi minglik ajratgich bunga kirmaydi
+const DECIMAL_COMMA = /(\d),(\d{1,2})(?!\d)/g;
+const toDecimalPoint = (text) => text.replace(DECIMAL_COMMA, "$1.$2");
 
 const load = async (file) => (await import(pathToFileURL(path.join(root, file)).href)).default;
 const md5 = (question, options) => createHash("md5").update(`${question}|${options.join("|")}`, "utf8").digest("hex");
@@ -83,9 +86,13 @@ function addRow(uz, en) {
   const [rawQuestion, rawOptions, rawExplanation] = en;
   const question = String(rawQuestion ?? "").trim();
   const explanation = String(rawExplanation ?? "").trim();
-  const options = rawOptions === null ? uz.options : rawOptions.map((o) => String(o).trim());
+  // Variantlar berilmasa, o'zbekchasi olinadi — o'nli kasrdagi vergul nuqtaga almashtiriladi
+  const options = rawOptions === null ? uz.options.map(toDecimalPoint) : rawOptions.map((o) => String(o).trim());
 
   if (question.length < 5) fail(id, "savol juda qisqa");
+  if ([question, ...options, explanation].some((t) => new RegExp(DECIMAL_COMMA.source).test(t))) {
+    fail(id, "o'nli kasrda vergul bor: inglizchada nuqta yozing (6,25 → 6.25)");
+  }
   if (!LATIN.test(question)) fail(id, "savolda lotin harfi yo'q");
   if (!CYRILLIC_ALLOWED.has(category) && [question, ...options, explanation].some((t) => CYRILLIC.test(t))) {
     fail(id, "inglizcha matnda kirill harfi bor");

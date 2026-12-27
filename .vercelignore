@@ -1,0 +1,10 @@
+# Vercel CLI bilan yuklashda chiqarib qo'yiladigan fayllar (Supabase kalitlari Vercel'ning Environment Variables bo'limida)
+.env
+.env.*
+!.env.example
+node_modules
+dist
+supabase/.temp
+supabase/.branches
+.vercel
+*.log

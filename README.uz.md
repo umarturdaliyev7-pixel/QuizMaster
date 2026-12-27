@@ -26,6 +26,8 @@ O'zbek, rus va ingliz tilidagi viktorina (quiz) veb-sayti. Frontend — React, b
      15 ta fan hamda 804 ta savolning (sinf va olimpiada savollari bilan, izohlari bilan) inglizcha tarjimasini yozadi.
      Admin tahrirlagan yoki inglizchasi allaqachon bor savolga tegilmaydi; qayta ishga tushirish xavfsiz.
      Bu fayl ishga tushirilmaguncha sayt ingliz tilida ham ochiladi, faqat savollar va fan nomlari o'zbekcha qoladi.
+   - `006_ingliz_tili.sql` ni 2026-yil 27-dekabrgacha ishga tushirgan bo'lsangiz, `supabase/007_inglizcha_kasrlar.sql` ni ham ishga tushiring.
+     U 7 ta savolning inglizcha variantlarida o'nli kasrdagi vergulni nuqtaga almashtiradi (6,25 → 6.25). Yangi bazada hech narsani o'zgartirmaydi; qayta ishga tushirish xavfsiz.
 2. **Ulanish ma'lumotlari.** `.env.example` ni `.env` nomi bilan nusxalang va to'ldiring:
    ```
    VITE_SUPABASE_URL=https://<loyiha-id>.supabase.co
@@ -117,6 +119,7 @@ supabase/
 ├── 004_rus_tili.sql   fanlar va savollarning ruscha ustunlari va tarjimalari — avtomatik yasaladi
 ├── 005_olimpiada.sql  savollarga olympiad belgisi va olimpiada savollari — avtomatik yasaladi
 ├── 006_ingliz_tili.sql   fanlar va savollarning (olimpiada savollari bilan) inglizcha ustunlari va tarjimalari — avtomatik yasaladi
+├── 007_inglizcha_kasrlar.sql   006 ni oldinroq ishga tushirgan baza uchun tuzatish: 7 ta inglizcha variantda kasr vergul o'rniga nuqta
 ├── content/           sinf savollarining manbasi: categories.mjs (yangi fanlar), sinf-05.mjs … sinf-11.mjs;
 │                      ru/ — ruscha tarjimalar: categories.mjs, base.mjs (boshlang'ich 60 savol), sinf-05.mjs … sinf-11.mjs;
 │                      olimpiada.mjs — olimpiada savollari (o'zbekcha va ruscha birga);
