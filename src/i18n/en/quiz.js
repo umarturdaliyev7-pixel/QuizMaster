@@ -1,0 +1,116 @@
+/** Inglizcha: test, natija, bellashuv va savol haqida xabar */
+import { enCount } from "../plural.js";
+
+const seconds = enCount("second", "seconds");
+
+export default {
+  // Test
+  "Testdan chiqish": "Leave the quiz",
+  "Aralash savollar": "Mixed questions",
+  "Savol {n}": "Question {n}",
+  "{done} ta savol yakunlandi, jami {total} ta": "{done} of {total} questions done",
+  "Ikki xato variantni olib tashlash (bir marta)": "Remove two wrong options (once)",
+  "Vaqtga {n} soniya qo'shish (bir marta)": (v) => `Add ${seconds(v)} (once)`,
+  "+{n} s": "+{n} s",
+  "Ovozni o'chirish": "Mute",
+  "Ovozni yoqish": "Unmute",
+  "Sizni chaqirgan do'stingizning natijasi": "The score of the friend who challenged you",
+  "{n} ketma-ket": "{n} in a row",
+  "{n} ta savol, har biriga {sec} soniya": (v) => `${enCount("question", "questions")(v)}, ${v.sec} seconds each`,
+  "Hoziroq boshlash": "Start now",
+  "To'g'ri! +{n} ball": (v) => `Correct! +${enCount("point", "points")(v)}`,
+  "Vaqt tugadi. To'g'ri javob yashil rangda.": "Time's up. The correct answer is shown in green.",
+  "Noto'g'ri. To'g'ri javob yashil rangda.": "Wrong. The correct answer is shown in green.",
+  "Tezlik +{n}": "Speed +{n}",
+  "Streak +{n}": "Streak +{n}",
+  "Javob berish uchun 1–4 yoki A–D tugmalarini bosing": "Press 1–4 or A–D to answer",
+  "Testdan chiqasizmi?": "Leave the quiz?",
+  "Bu testdagi natija saqlanmaydi va reytingga qo'shilmaydi.": "Your result in this quiz won't be saved or added to the leaderboard.",
+  "Ha, chiqish": "Yes, leave",
+  "Davom etish": "Continue",
+  "Javobni tanlang": "Choose an answer",
+  "Qolgan vaqt: {n} soniya": "Time left: {n} seconds",
+
+  // Umumiy oyna va shikoyat
+  Tasdiqlash: "Confirm",
+  "Bekor qilish": "Cancel",
+  "Sababni qisqacha yozing": "Briefly describe the reason",
+  "Rahmat!": "Thank you!",
+  "Xabaringiz adminga yuborildi. Savol tekshirilib, kerak bo'lsa tuzatiladi.":
+    "Your report was sent to the admin. The question will be checked and fixed if needed.",
+  Yopish: "Close",
+  "Savolda xato bormi?": "Is there a mistake in the question?",
+  "Nima noto'g'ri?": "What's wrong?",
+  Izoh: "Comment",
+  "(ixtiyoriy)": "(optional)",
+  "Masalan: to'g'ri javob B emas, C bo'lishi kerak": "For example: the correct answer should be C, not B",
+  "Adminga yuborish": "Send to admin",
+
+  // Natija
+  "Siz yutdingiz!": "You won!",
+  "{name} yutdi": "{name} won",
+  "Durrang!": "It's a draw!",
+  Siz: "You",
+  "Bellashuv natijasi": "Challenge result",
+  "Ikkalangiz ham aynan bir xil savollarga javob berdingiz.": "You both answered exactly the same questions.",
+  "ball, {correct}/{total} to'g'ri": "points, {correct}/{total} correct",
+  'QuizMaster: "{name}" testida {correct}/{total} to\'g\'ri javob, {score} ball ({percent}%).': (v) =>
+    `QuizMaster: ${v.correct}/${v.total} correct in the "${v.name}" quiz, ${enCount("point", "points", "score")(v)} (${v.percent}%).`,
+  "QuizMaster natijam": "My QuizMaster result",
+  "Natija nusxalandi": "Result copied",
+  "Nusxalab bo'lmadi": "Couldn't copy",
+  'QuizMaster\'da "{name}" testida {score} ball to\'pladim. Shu savollarda meni yengib ko\'r!': (v) =>
+    `I scored ${enCount("point", "points", "score")(v)} in the "${v.name}" quiz on QuizMaster. Try to beat me on the same questions!`,
+  "QuizMaster bellashuvi": "QuizMaster challenge",
+  "Havola nusxalandi": "Link copied",
+  "Havolani o'zingiz nusxalang": "Copy the link yourself",
+  "Jami ball": "Total points",
+  "Xato javob": "Wrong answers",
+  "Natija: {n} foiz": "Result: {n} percent",
+  "{name}, {level} daraja": "{name}, {level} level",
+  aralash: "mixed",
+  "Mashq natijasi reytingga qo'shilmaydi.": "Practice results aren't added to the leaderboard.",
+  "Do'stni chaqirish": "Challenge a friend",
+  Ulashish: "Share",
+  "Bellashuv havolasi:": "Challenge link:",
+  "Natija reytingga saqlanmoqda…": "Saving the result to the leaderboard…",
+  "Natija reytingga saqlanmadi: {error}": "The result wasn't saved to the leaderboard: {error}",
+  "Qayta saqlash": "Save again",
+  "Xatolar ustida ishlang": "Review your mistakes",
+  "Sizda {n} ta xato javob berilgan savol bor. To'g'ri javob bersangiz, ro'yxatdan chiqadi.": (v) =>
+    `You have ${enCount("question", "questions")(v)} answered incorrectly. Answer correctly to remove ${Number(v.n) === 1 ? "it" : "them"} from the list.`,
+  "Savollar tahlili": "Question review",
+  "Qaysi savollar ko'rinsin": "Which questions to show",
+  "Hammasi ({n})": "All ({n})",
+  "Xatolar ({n})": "Mistakes ({n})",
+  "To'g'ri": "Correct",
+  "Vaqt tugagan": "Time ran out",
+  Xato: "Wrong",
+  "Sizning javobingiz:": "Your answer:",
+  "vaqt tugadi": "time ran out",
+  "To'g'ri javob:": "Correct answer:",
+  "Savol izohi": "Explanation",
+  "{n} soniyada javob berildi": (v) => `Answered in ${seconds(v)}`,
+  "Xato bormi?": "Found a mistake?",
+
+  // Bellashuv
+  "O'zim test tanlayman": "I'll choose a quiz myself",
+  "Havola ishlamayapti": "The link doesn't work",
+  "Bellashuv havolasi buzilgan yoki to'liq nusxalanmagan. Do'stingizdan havolani qayta yuborishini so'rang.":
+    "The challenge link is broken or wasn't copied completely. Ask your friend to send it again.",
+  "Bu fan endi yo'q": "This subject no longer exists",
+  "Do'stingiz ishlagan fan o'chirilgan. Boshqa fandan test tanlab, unga o'zingiz bellashuv yuboring.":
+    "The subject your friend took has been deleted. Choose a quiz in another subject and send them a challenge yourself.",
+  "Bellashuvga chaqiruv": "Challenge invitation",
+  "{name} sizni chaqirdi": "{name} has challenged you",
+  "{name} natijasi": "{name}'s result",
+  "ball, {correct}/{total} to'g'ri javob": "points, {correct}/{total} correct answers",
+  "{level} daraja": "{level} level",
+  "Aralash daraja": "Mixed level",
+  "har biriga {n} soniya": "{n} seconds each",
+  "Bellashuvni boshlash": "Start the challenge",
+  "Siz ham aynan shu savollarni oling. Ko'proq ball to'plagan g'olib bo'ladi, natijangiz reytingga ham qo'shiladi.":
+    "You get exactly the same questions. Whoever scores more wins, and your result is added to the leaderboard too.",
+  "Do'stingiz test ishlagandan keyin bu fandagi savollar o'zgargan. Savollaringiz uning savollaridan biroz farq qilishi mumkin.":
+    "The questions in this subject have changed since your friend took the quiz. Your questions may differ slightly from theirs.",
+};

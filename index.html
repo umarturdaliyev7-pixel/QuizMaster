@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#7b5cf5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141417" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- Ilova sifatida o'rnatilganda (iPhone / iPad) -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="QuizMaster" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+    <!-- Qidiruv tizimlari va ijtimoiy tarmoqlar uchun -->
+    <title>QuizMaster — o'zbek tilidagi viktorina</title>
+    <meta name="description" content="Matematika, tarix, ingliz tili, IT va umumiy bilim bo'yicha testlar. Kunlik test, do'stlar bilan bellashuv, reyting va yutuqlar." />
+    <meta name="keywords" content="viktorina, test, quiz, o'zbekcha test, bilim sinovi, QuizMaster" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="QuizMaster" />
+    <meta property="og:locale" content="uz_UZ" />
+    <meta property="og:title" content="QuizMaster — o'zbek tilidagi viktorina" />
+    <meta property="og:description" content="Fanlar bo'yicha testlar, kunlik test, do'stlar bilan bellashuv va reyting." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="QuizMaster — o'zbek tilidagi viktorina" />
+    <meta name="twitter:description" content="Fanlar bo'yicha testlar, kunlik test, do'stlar bilan bellashuv va reyting." />
+    <script>
+      // Sahifa yuklanishida mavzu miltillamasligi uchun saqlangan mavzuni oldindan qo'llash
+      try {
+        var t = JSON.parse(localStorage.getItem("qm_theme"));
+        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <noscript>QuizMaster ishlashi uchun brauzeringizda JavaScript yoqilgan bo'lishi kerak.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

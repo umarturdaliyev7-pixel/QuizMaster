@@ -1,0 +1,241 @@
+/* Tailwind CSS v4 */
+@import "tailwindcss";
+
+/* daisyUI v5 (komponentlar) */
+@plugin "daisyui";
+
+/*
+ * QuizMaster mavzulari.
+ * Standart "light" va "dark" nomlari qayta yoziladi — theme-controller shu nomlar bilan ishlaydi.
+ */
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f3efff; /* lavanda fon */
+  --color-base-300: #e4dcff;
+  --color-base-content: #1e1a3c; /* siyoh */
+  --color-primary: #7b5cf5; /* iris */
+  --color-primary-content: #ffffff;
+  --color-secondary: #ffc93c; /* kungaboqar */
+  --color-secondary-content: #2a2000;
+  --color-accent: #ff8b4c;
+  --color-accent-content: #ffffff;
+  --color-neutral: #1e1a3c;
+  --color-neutral-content: #ffffff;
+  --color-info: #4aa8ff;
+  --color-info-content: #ffffff;
+  --color-success: #3fcb91;
+  --color-success-content: #ffffff;
+  --color-warning: #ffb020;
+  --color-warning-content: #2a2000;
+  --color-error: #ff5c7a;
+  --color-error-content: #ffffff;
+  --radius-selector: 2rem;
+  --radius-field: 1rem;
+  --radius-box: 1.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1.5px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  color-scheme: dark;
+  --color-base-100: #1f1f24;
+  --color-base-200: #141417;
+  --color-base-300: #2c2c33;
+  --color-base-content: #f4f3f8;
+  --color-primary: #9a82ff;
+  --color-primary-content: #ffffff;
+  --color-secondary: #ffd25e;
+  --color-secondary-content: #2a2000;
+  --color-accent: #ff9d66;
+  --color-accent-content: #1f1f24;
+  --color-neutral: #f4f3f8;
+  --color-neutral-content: #141417;
+  --color-info: #6bb8ff;
+  --color-info-content: #141417;
+  --color-success: #45d39a;
+  --color-success-content: #0f2b1f;
+  --color-warning: #ffc04d;
+  --color-warning-content: #2a2000;
+  --color-error: #ff6b86;
+  --color-error-content: #ffffff;
+  --radius-selector: 2rem;
+  --radius-field: 1rem;
+  --radius-box: 1.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1.5px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* Shrift va fanlar uchun pastel ranglar */
+@theme {
+  --font-sans: "Nunito Variable", "Nunito", ui-rounded, system-ui, sans-serif;
+  --color-lilac: #c3b3ff;
+  --color-mint: #a3ebc9;
+  --color-sun: #ffdc6e;
+  --color-peach: #ffbb94;
+  --color-sky: #9fd3ff;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ruscha uzun so'z (masalan, "конфиденциальности") bir qatorga sig'masa — sarlavhadan chiqib ketmasin,
+   bo'linsin (oddiy qator ko'chishiga ta'sir qilmaydi) */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
+  }
+}
+
+/* ───────── Test sahnasi (4- va 5-rasm uslubi) ───────── */
+
+/* Yorug' rejimda binafsha, qorong'i rejimda deyarli qora sahna */
+.quiz-stage {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+[data-theme="dark"] .quiz-stage {
+  background-color: var(--color-base-200);
+  color: var(--color-base-content);
+}
+
+/* Javob berilmagan variant: oq pill (dark — kulrang) */
+.option-idle {
+  background-color: #ffffff;
+  color: #1e1a3c;
+  border-color: transparent;
+}
+.option-idle:hover,
+.option-idle:focus-visible {
+  background-color: var(--color-secondary);
+  color: var(--color-secondary-content);
+}
+[data-theme="dark"] .option-idle {
+  background-color: var(--color-base-300);
+  color: var(--color-base-content);
+}
+[data-theme="dark"] .option-idle:hover,
+[data-theme="dark"] .option-idle:focus-visible {
+  background-color: #ffffff;
+  color: #141417;
+}
+
+/* Klaviatura fokusi doim ko'rinsin */
+:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+/* ───────── Harakat: faqat foydalanuvchi amaliga javob sifatida ───────── */
+
+/* Yangi savol paydo bo'lishi */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-rise {
+  animation: rise 0.35s ease-out both;
+}
+
+/* To'g'ri javob tasdig'i */
+@keyframes pop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+.animate-pop {
+  animation: pop 0.35s ease-out;
+}
+
+/* Podium ustunlari ko'tarilishi (reyting sahifasining yagona "moment"i) */
+@keyframes podium {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+.animate-podium {
+  transform-origin: bottom;
+  animation: podium 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+/* O'yinlar: xato javobda silkinish, jarima belgisining yo'qolishi */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-8px); }
+  40%      { transform: translateX(8px); }
+  60%      { transform: translateX(-5px); }
+  80%      { transform: translateX(5px); }
+}
+.animate-shake {
+  animation: shake 0.35s ease-in-out;
+}
+@keyframes fade-out {
+  0%, 60% { opacity: 1; }
+  100%    { opacity: 0; }
+}
+.animate-fade-out {
+  animation: fade-out 1.2s ease-out both;
+}
+
+/* "Juftini top" kartasi: bosilganda ag'dariladi (orqa tomoni — "?", old tomoni — matn) */
+.flip-card {
+  perspective: 900px;
+}
+.flip-inner {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+.flip-card[aria-pressed="true"] .flip-inner {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-front {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-pop,
+  .animate-podium,
+  .animate-shake {
+    animation: none;
+  }
+  /* Karta ag'darilmaydi — darhol almashadi */
+  .flip-inner {
+    transition: none;
+  }
+  /* Belgi baribir yo'qolishi kerak — faqat harakatsiz */
+  .animate-fade-out {
+    animation-timing-function: steps(1, end);
+  }
+}
+
+/* Konfetti — natija sahifasida 80% dan yuqori natija uchun bir marta */
+@keyframes confetti-fall {
+  0%   { transform: translateY(0) rotate(var(--rot)); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(calc(var(--rot) + 540deg)); opacity: 0.9; }
+}
+.confetti-piece {
+  animation-name: confetti-fall;
+  animation-timing-function: cubic-bezier(0.3, 0.6, 0.6, 1);
+  animation-fill-mode: both;
+}

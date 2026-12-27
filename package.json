@@ -1,0 +1,37 @@
+{
+  "name": "quizmaster",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "oxlint",
+    "build:sql": "node scripts/build-grade-sql.mjs",
+    "preview": "vite preview",
+    "build:sql:ru": "node scripts/build-ru-sql.mjs",
+    "build:sql:en": "node scripts/build-en-sql.mjs",
+    "build:sql:olimpiada": "node scripts/build-olympiad-sql.mjs",
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "test": "node --import ./tests/setup.mjs --test \"tests/*.test.mjs\"",
+    "check": "npm run lint && npm run check:i18n && npm test"
+  },
+  "dependencies": {
+    "@fontsource-variable/nunito": "^5.3.1",
+    "@supabase/supabase-js": "^2.120.1",
+    "lucide-react": "^1.92.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "daisyui": "^5.8.3",
+    "oxlint": "^1.97.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.3"
+  }
+}
